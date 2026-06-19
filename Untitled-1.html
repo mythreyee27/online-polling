@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Polling App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #dee2e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Card Container */
+        .poll-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            width: 400px;
+            text-align: left;
+        }
+
+        h2 {
+            text-align: center;
+            color: #212529;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        /* Radio Options Group */
+        .options-group {
+            margin-bottom: 25px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background-color: #1787e6;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #116cb9;
+        }
+
+        /* Success Message State (Hidden by default) */
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poll-card">
+        <div id="poll-form-block">
+            <h2>Online Poll</h2>
+            <p class="question">Which programming language do you like most?</p>
+            
+            <div class="options-group">
+                <label class="option-label">
+                    <input type="radio" name="language" value="Python"> Python
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="language" value="Java"> Java
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="language" value="C++"> C++
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="language" value="JavaScript"> JavaScript
+                </label>
+            </div>
+
+            <button class="submit-btn" onclick="submitVote()">Submit Vote</button>
+        </div>
+
+        <div id="success-block" class="hidden">
+            <h2>Online Poll</h2>
+            <div class="success-message">
+                <div class="success-icon">✓</div>
+                <h3>Vote Submitted Successfully!</h3>
+                <p>Thank you for taking the poll.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function submitVote() {
+            // Check if an option is actually selected
+            const selectedOption = document.querySelector('input[name="language"]:checked');
+            
+            if (!selectedOption) {
+                alert("Please select a language before submitting!");
+                return;
+            }
+
+            // Hide the question/options form block
+            document.getElementById('poll-form-block').classList.add('hidden');
+            
+            // Show the success message block
+            document.getElementById('success-block').classList.remove('hidden');
+
+            // Optional: Log the choice to console for testing
+            console.log("User voted for: " + selectedOption.value);
+        }
+    </script>
+
+</body>
+</html>
